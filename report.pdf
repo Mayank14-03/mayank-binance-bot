@@ -1,0 +1,111 @@
+🧩 PAGE 1 — INTRODUCTION & ARCHITECTURE
+
+Title:
+Binance USDT-M Futures Trading Bot
+
+Objective:
+The objective of this project is to design and implement a CLI-based trading bot for Binance USDT-M Futures.
+The bot supports basic and advanced order types with proper input validation, structured logging, and modular architecture.
+
+Tech Stack:
+• Python 3.12
+• Binance Futures API
+• python-binance
+• dotenv
+• CLI-based execution
+
+Project Architecture:
+The project follows a modular structure where each order type is implemented in a separate Python module.
+Common utilities such as API client creation and logging are centralized in utility files.
+Advanced order types are grouped under the advanced/ directory for better scalability and maintenance.
+
+
+PAGE 2.IMPLEMENTED FEATURES:
+
+1. Market Order: Command Used
+
+python -m src.market_orders BTCUSDT BUY 0.01
+
+Screenshot- INFO logs
+            
+
+
+Explanation-
+
+Market orders are executed immediately at the current market price.
+This module validates inputs and places futures market orders using Binance API.
+
+
+2. Limit Order: Command Used
+
+python -m src.limit_orders BTCUSDT BUY 0.01 90000
+
+Screenshot- Order placed successfully
+            Status NEW
+
+
+Explanation-
+
+Limit orders allow users to specify the execution price.
+The order remains open until the market reaches the specified price.
+
+
+3. Stop-Limit Order: Command Used
+
+python -m src.advanced.stop_limit BTCUSDT BUY 0.01 90500 90000
+
+Screenshot- Stop price + limit price visible in logs
+
+
+Explanation-
+
+Stop-limit orders trigger a limit order once the stop price is reached.
+This is commonly used for breakout strategies and risk management.
+
+
+
+PAGE 3 — ADVANCED ORDERS, LOGGING & CONCLUSION
+
+4. OCO (Take Profit + Stop Loss): Command Used
+
+python -m src.advanced.oco BTCUSDT BUY 0.01 95000 88000
+
+Screenshot- TP + SL logs
+            Hedge mode message
+
+
+Explanation-
+
+OCO orders allow placing a take-profit and stop-loss simultaneously.
+When one order executes, the other is automatically cancelled.
+
+
+5. TWAP Order: Command Used
+
+python -m src.advanced.twap BTCUSDT BUY 0.05 5 10
+
+Screenshot- Multiple market orders with delays
+
+
+Explanation-
+
+TWAP splits a large order into smaller chunks over time to reduce market impact.
+
+
+Logging System
+
+Screenshot- bot.log file opened
+
+
+Explanation-
+
+All actions, errors, and API responses are logged with timestamps in bot.log.
+This improves debugging, traceability, and production readiness.
+
+
+
+✅ Conclusion:
+
+The trading bot successfully implements both basic and advanced Binance Futures order types.
+The modular design, structured logging, and CLI interface make the system easy to extend and maintain.
+This project demonstrates practical understanding of algorithmic trading and Binance Futures API.
